@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api } from "../api";
 import { STATUSES, currentMonth, prettyDate, showHours } from "../utils";
 import StatusBadge from "../components/StatusBadge";
+import ConfirmActionModal from "../components/ConfirmActionModal";
 
 export default function EmployeeDashboard() {
   const [today, setToday] = useState(null); // { date, record }
@@ -10,6 +11,7 @@ export default function EmployeeDashboard() {
   const [now, setNow] = useState(new Date());
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [pendingAction, setPendingAction] = useState(null); // "in" or "out"
 
   const loadAll = useCallback(async () => {
     try {
@@ -30,7 +32,11 @@ export default function EmployeeDashboard() {
     return () => clearInterval(timer);
   }, []);
 
-  async function mark(action) {
+  async function executeMark() {
+    const action = pendingAction;
+    setPendingAction(null);
+    if (!action) return;
+
     setBusy(true);
     setError("");
     try {
@@ -66,15 +72,23 @@ export default function EmployeeDashboard() {
           </p>
         </div>
         <div className="today-actions">
-          <button className="btn primary big" onClick={() => mark("in")} disabled={busy || checkedIn}>
+          <button className="btn primary big" onClick={() => setPendingAction("in")} disabled={busy || checkedIn}>
             Check in
           </button>
-          <button className="btn big" onClick={() => mark("out")} disabled={busy || !checkedIn || checkedOut}>
+          <button className="btn big" onClick={() => setPendingAction("out")} disabled={busy || !checkedIn || checkedOut}>
             Check out
           </button>
         </div>
         {error && <p className="error full" role="alert">{error}</p>}
       </section>
+
+      {pendingAction && (
+        <ConfirmActionModal
+          actionType={pendingAction}
+          onConfirm={executeMark}
+          onCancel={() => setPendingAction(null)}
+        />
+      )}
 
       <section className="card">
         <div className="card-head">
