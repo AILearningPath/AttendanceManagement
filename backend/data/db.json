@@ -299,7 +299,18 @@
       "check_out": "18:10",
       "note": "",
       "updated_by": "System"
+    },
+    {
+      "employee_id": 2,
+      "date": "2026-11-26",
+      "note": "",
+      "status": "Late",
+      "check_in": "23:34",
+      "check_out": null,
+      "updated_by": "Aarav Shah"
     }
   ],
-  "sessions": {}
+  "sessions": {
+    "be0a27a70ef1659e33a535c5cca4fd56a104a9d7984b40d9": 2
+  }
 }

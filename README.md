@@ -13,7 +13,7 @@ React (Vite) frontend, FastAPI backend, and a single JSON file as the database.
 cd backend
 python -m venv venv && source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-uvicorn main:app --reload
+uvicorn main:app --reload --port 8001
 ```
 The first start creates `backend/data/db.json` with demo users and two weeks of sample attendance. Delete that file to reset the data.
 
