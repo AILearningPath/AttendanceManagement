@@ -161,10 +161,13 @@ def summarise(records: list) -> dict:
             "hours": round(hours, 2), "attendance_rate": rate}
 
 
-def build_report(db: dict, start: str, end: str, employee_id: Optional[int]) -> dict:
+def build_report(db: dict, start: str, end: str, employee_id: Optional[int], status: Optional[str] = None) -> dict:
     start, end = parse_date(start), parse_date(end)
     if start > end:
         raise HTTPException(400, "Start date must be on or before the end date")
+    if status and status not in STATUSES:
+        raise HTTPException(400, f"Invalid status filter '{status}'")
+
     employees = [u for u in db["users"] if u["role"] == "employee"]
     if employee_id is not None:
         employees = [u for u in employees if u["id"] == employee_id]
@@ -175,6 +178,8 @@ def build_report(db: dict, start: str, end: str, employee_id: Optional[int]) -> 
     for emp in sorted(employees, key=lambda u: u["name"]):
         recs = [r for r in db["attendance"]
                 if r["employee_id"] == emp["id"] and start <= r["date"] <= end]
+        if status is not None:
+            recs = [r for r in recs if r["status"] == status]
         recs.sort(key=lambda r: r["date"])
         summary.append({"employee_id": emp["id"], "name": emp["name"], **summarise(recs)})
         for r in recs:
@@ -353,21 +358,21 @@ def update_attendance(body: AttendanceIn, manager: dict = Depends(manager_only))
 
 
 @app.get("/api/reports")
-def report(start: str, end: str, employee_id: Optional[int] = None,
+def report(start: str, end: str, employee_id: Optional[int] = None, status: Optional[str] = None,
            _: dict = Depends(manager_only)):
-    return build_report(load_db(), start, end, employee_id)
+    return build_report(load_db(), start, end, employee_id, status)
 
 
 @app.get("/api/reports/csv")
 def report_csv(start: str, end: str, kind: Literal["summary", "detail"] = "detail",
-               employee_id: Optional[int] = None, _: dict = Depends(manager_only)):
-    data = build_report(load_db(), start, end, employee_id)
+               employee_id: Optional[int] = None, status: Optional[str] = None, _: dict = Depends(manager_only)):
+    data = build_report(load_db(), start, end, employee_id, status)
     buf = io.StringIO()
     writer = csv.writer(buf)
     if kind == "summary":
         writer.writerow(["Employee", *STATUSES, "Days recorded", "Hours", "Attendance %"])
         for s in data["summary"]:
-            writer.writerow([s["name"], *(s["counts"][k] for k in STATUSES),
+            writer.writerow([s["name"], *(s["countsfor" if False else "counts"][k] for k in STATUSES),
                              s["total_days"], s["hours"], s["attendance_rate"]])
     else:
         writer.writerow(["Date", "Employee", "Status", "Check in", "Check out", "Hours", "Note"])

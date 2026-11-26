@@ -7,11 +7,17 @@ export default function Reports() {
   const [start, setStart] = useState(firstOfMonth());
   const [end, setEnd] = useState(todayStr());
   const [employeeId, setEmployeeId] = useState("");
+  const [status, setStatus] = useState("");
   const [employees, setEmployees] = useState([]);
   const [report, setReport] = useState(null);
   const [error, setError] = useState("");
 
-  const params = { start, end, ...(employeeId ? { employee_id: employeeId } : {}) };
+  const params = {
+    start,
+    end,
+    ...(employeeId ? { employee_id: employeeId } : {}),
+    ...(status ? { status } : {}),
+  };
 
   useEffect(() => {
     api.employees().then(setEmployees).catch((e) => setError(e.message));
@@ -21,13 +27,13 @@ export default function Reports() {
     if (!start || !end) return;
     setError("");
     api
-      .report({ start, end, ...(employeeId ? { employee_id: employeeId } : {}) })
+      .report(params)
       .then(setReport)
       .catch((e) => {
         setReport(null);
         setError(e.message);
       });
-  }, [start, end, employeeId]);
+  }, [start, end, employeeId, status]);
 
   async function download(kind) {
     try {
@@ -56,6 +62,17 @@ export default function Reports() {
               {employees.map((emp) => (
                 <option key={emp.id} value={emp.id}>
                   {emp.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Status
+            <select value={status} onChange={(e) => setStatus(e.target.value)}>
+              <option value="">All statuses</option>
+              {STATUSES.map((s) => (
+                <option key={s} value={s}>
+                  {s}
                 </option>
               ))}
             </select>
