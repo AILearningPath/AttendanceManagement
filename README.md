@@ -24,6 +24,13 @@ npm install
 npm run dev
 ```
 
+Vite loads `.env.development` for the development server. To build for a specific environment:
+```bash
+npm run build:development
+npm run build:staging
+```
+The staging build loads `frontend/.env.staging`.
+
 ## Demo logins
 | Role | Username | Password |
 |---|---|---|

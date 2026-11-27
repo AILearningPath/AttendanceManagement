@@ -1,4 +1,5 @@
 const TOKEN_KEY = "attendance_token";
+const API_URL = import.meta.env.VITE_API_URL || "/api";
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY);
 export const setToken = (token) =>
@@ -6,7 +7,7 @@ export const setToken = (token) =>
 
 async function request(path, options = {}) {
   const token = getToken();
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${API_URL}${path}`, {
     ...options,
     headers: {
       "Content-Type": "application/json",

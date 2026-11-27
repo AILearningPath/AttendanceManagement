@@ -24,7 +24,7 @@ DB_FILE = Path(__file__).parent / "data" / "db.json"
 app = FastAPI(title="Attendance Management API")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173","http://localhost:5197"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
