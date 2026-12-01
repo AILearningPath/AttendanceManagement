@@ -3,6 +3,7 @@ import { api, getToken, setToken } from "./api";
 import Login from "./pages/Login";
 import EmployeeDashboard from "./pages/EmployeeDashboard";
 import ManagerDashboard from "./pages/ManagerDashboard";
+import Footer from "./components/Footer";
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -36,10 +37,16 @@ export default function App() {
   }
 
   if (loading) return <p className="page-note">Loading…</p>;
-  if (!user) return <Login onLogin={setUser} />;
+  if (!user)
+    return (
+      <div className="app-container">
+        <Login onLogin={setUser} />
+        <Footer />
+      </div>
+    );
 
   return (
-    <div className="app">
+    <div className="app app-container">
       <header className="topbar">
         <h1>Attendance</h1>
         <div className="who">
@@ -67,6 +74,7 @@ export default function App() {
       <main className="content">
         {user.role === "manager" ? <ManagerDashboard /> : <EmployeeDashboard />}
       </main>
+      <Footer />
     </div>
   );
 }

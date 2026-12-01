@@ -33,6 +33,12 @@ h2 { font-size: 1.05rem; }
 .page-note { text-align: center; margin-top: 4rem; color: var(--muted); }
 
 /* Layout */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 .topbar {
   display: flex; justify-content: space-between; align-items: center;
   padding: 0.75rem 1.5rem; background: var(--surface); border-bottom: 1px solid var(--line);
@@ -49,7 +55,31 @@ h2 { font-size: 1.05rem; }
   padding: 0.4rem;
   border-radius: 8px;
 }
-.content { max-width: 1000px; margin: 1.5rem auto; padding: 0 1rem; display: grid; gap: 1rem; }
+.content { max-width: 1000px; width: 100%; margin: 1.5rem auto; padding: 0 1rem; display: grid; gap: 1rem; flex: 1;
+}
+
+/* Footer */
+.app-footer {
+  margin-top: auto;
+  padding: 1rem 1.5rem;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.footer-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.powered-by {
+  font-weight: 500;
+  color: var(--accent-dark);
+}
 
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
 .card-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
@@ -81,7 +111,7 @@ input:focus-visible, select:focus-visible, .btn:focus-visible, .tabs button:focu
 .error.full { grid-column: 1 / -1; }
 
 /* Login */
-.login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
+.login-wrap { flex: 1; display: grid; place-items: center; padding: 1rem; }
 .login-card { width: 100%; max-width: 360px; display: grid; gap: 1rem; }
 .demo { border-top: 1px solid var(--line); padding-top: 0.75rem; font-size: 0.85rem; color: var(--muted); }
 .demo p { margin: 0.15rem 0; }
